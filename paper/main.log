@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.15)  28 NOV 2026 05:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.15)  28 NOV 2026 05:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -412,24 +412,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 58.
-LaTeX Font Info:    ... okay on input line 58.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 58.
-LaTeX Font Info:    ... okay on input line 58.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 58.
-LaTeX Font Info:    ... okay on input line 58.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 58.
-LaTeX Font Info:    ... okay on input line 58.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 58.
-LaTeX Font Info:    ... okay on input line 58.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 58.
-LaTeX Font Info:    ... okay on input line 58.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 58.
-LaTeX Font Info:    ... okay on input line 58.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 58.
-LaTeX Font Info:    ... okay on input line 58.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 58.
-LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -491,13 +491,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Info: Redefining \microtypecontext on input line 58.
-Package microtype Info: Applying patch `item' on input line 58.
-Package microtype Info: Applying patch `toc' on input line 58.
-Package microtype Info: Applying patch `eqnum' on input line 58.
-Package microtype Info: Applying patch `footnote' on input line 58.
-Package microtype Info: Applying patch `verbatim' on input line 58.
-LaTeX Info: Redefining \microtypesetup on input line 58.
+LaTeX Info: Redefining \microtypecontext on input line 59.
+Package microtype Info: Applying patch `item' on input line 59.
+Package microtype Info: Applying patch `toc' on input line 59.
+Package microtype Info: Applying patch `eqnum' on input line 59.
+Package microtype Info: Applying patch `footnote' on input line 59.
+Package microtype Info: Applying patch `verbatim' on input line 59.
+LaTeX Info: Redefining \microtypesetup on input line 59.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -513,13 +513,13 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-Package hyperref Info: Link coloring ON on input line 58.
+Package hyperref Info: Link coloring ON on input line 59.
 
 (main.out) (main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 60.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 61.
 
 
 (C:\Users\lluis\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
@@ -528,7 +528,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (C:\Users\lluis\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 60.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 61.
 
 
 (C:\Users\lluis\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -540,48 +540,48 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 [1
 
 {C:/Users/lluis/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2]
-[3] [4]
-<figures/fig1_phase_transition_subordination.png, id=114, 823.878pt x 325.215pt
+[3] [4] [5]
+<figures/fig1_phase_transition_subordination.png, id=124, 823.878pt x 325.215pt
 >
 File: figures/fig1_phase_transition_subordination.png Graphic file (type png)
 <use figures/fig1_phase_transition_subordination.png>
 Package pdftex.def Info: figures/fig1_phase_transition_subordination.png  used 
-on input line 202.
+on input line 208.
 (pdftex.def)             Requested size: 452.9679pt x 178.79932pt.
- [5] [6 <./figures/fig1_phase_transition_subordination.png>] [7]
-<figures/fig2_projector_drift_dichotomy.png, id=162, 823.878pt x 325.215pt>
+ [6 <./figures/fig1_phase_transition_subordination.png>] [7]
+<figures/fig2_projector_drift_dichotomy.png, id=169, 823.878pt x 325.215pt>
 File: figures/fig2_projector_drift_dichotomy.png Graphic file (type png)
 <use figures/fig2_projector_drift_dichotomy.png>
 Package pdftex.def Info: figures/fig2_projector_drift_dichotomy.png  used on in
-put line 289.
+put line 295.
 (pdftex.def)             Requested size: 452.9679pt x 178.79932pt.
 
-[8 <./figures/fig2_projector_drift_dichotomy.png>] [9] [10]
-<figures/fig3_kl_contiguity_beta_collapse.png, id=214, 823.878pt x 325.215pt>
+[8] [9 <./figures/fig2_projector_drift_dichotomy.png>] [10] [11] [12]
+<figures/fig3_kl_contiguity_beta_collapse.png, id=235, 823.878pt x 325.215pt>
 File: figures/fig3_kl_contiguity_beta_collapse.png Graphic file (type png)
 <use figures/fig3_kl_contiguity_beta_collapse.png>
 Package pdftex.def Info: figures/fig3_kl_contiguity_beta_collapse.png  used on 
-input line 386.
+input line 402.
 (pdftex.def)             Requested size: 452.9679pt x 178.79932pt.
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 395.
- [11] (main.bbl
-[12 <./figures/fig3_kl_contiguity_beta_collapse.png>]) [13] (main.aux)
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 413.
+ [13 <./figures/fig3_kl_contiguity_beta_collapse.png>] (main.bbl) [14] (main.au
+x)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: A0F12C394BFF73F2F816BD18EE010C63;2285.
+(rerunfilecheck)             Checksum: F582C00ACA234F15A61772A23A91F3D8;2427.
  ) 
 Here is how much of TeX's memory you used:
- 13936 strings out of 467871
- 217999 string characters out of 5418376
- 700154 words of memory out of 5000000
- 42379 multiletter control sequences out of 15000+600000
- 651072 words of font info for 208 fonts, out of 8000000 for 9000
+ 13975 strings out of 467871
+ 218364 string characters out of 5418376
+ 705553 words of memory out of 5000000
+ 42384 multiletter control sequences out of 15000+600000
+ 652365 words of font info for 223 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,13n,79p,1190b,729s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,1902b,727s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\lluis\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm
 1095.pk> <C:\Users\lluis\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
 0\tcrm0600.pk> <C:\Users\lluis\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
@@ -616,9 +616,9 @@ Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/U
 sers/lluis/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/ms
 bm10.pfb><C:/Users/lluis/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
 nts/symbols/msbm7.pfb>
-Output written on main.pdf (13 pages, 1552364 bytes).
+Output written on main.pdf (14 pages, 1580807 bytes).
 PDF statistics:
- 370 PDF objects out of 1000 (max. 8388607)
- 57 named destinations out of 1000 (max. 500000)
+ 392 PDF objects out of 1000 (max. 8388607)
+ 61 named destinations out of 1000 (max. 500000)
  46656 words of extra memory for PDF output out of 51595 (max. 10000000)
 

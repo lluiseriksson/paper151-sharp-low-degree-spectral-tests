@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{ChenLi2026LowDegree}
 Xuan Chen and Shuangping Li.
@@ -52,5 +52,12 @@ Jean Bretagnolle and Catherine Huber.
 Elizabeth~S. Meckes.
 \newblock {\em The Random Matrix Theory of the Classical Compact Groups}.
 \newblock Cambridge University Press, 2019.
+
+\bibitem{HL2019}
+Jiaoyang Huang and Benjamin Landon.
+\newblock Rigidity and a mesoscopic central limit theorem for {D}yson
+  {B}rownian motion for general $\beta$ and potentials.
+\newblock {\em Probability Theory and Related Fields}, 175(1--2):209--253,
+  2019.
 
 \end{thebibliography}

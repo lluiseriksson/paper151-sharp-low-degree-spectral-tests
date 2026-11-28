@@ -110,7 +110,7 @@ def make_fig1() -> None:
     ax2.set_ylim(0.0, 9.5)
     ax2.set_xlabel(r"Ornstein--Uhlenbeck noise level $T$")
     ax2.set_ylabel(r"Normalized polynomial degree $D_n / \log n$")
-    ax2.set_title(r"(b) Sharp Phase Transition at $D^*(T) = \frac{2}{T}\log n$")
+    ax2.set_title(r"(b) BBP-Outlier / Edge Transition at $D^*(T) = \frac{2}{T}\log n$")
     ax2.grid(True, alpha=0.25)
     ax2.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=7.8)
 
@@ -145,7 +145,7 @@ def make_fig2() -> None:
     ax1.loglog(T_small, asymp_half, color="#d62728", lw=1.8, ls="--",
                label=r"Thm. 2(2) leading $\frac{2}{\pi^2} T\log(1/T)$")
 
-    # Deterministic Monte Carlo GOE verification (n=320, 20 trials)
+    # Deterministic Monte Carlo GOE verification (n=320, 18 trials)
     rng = np.random.default_rng(20261128)
     mc_T = np.array([0.002, 0.01, 0.05, 0.25, 0.8])
     n_mc = 320
