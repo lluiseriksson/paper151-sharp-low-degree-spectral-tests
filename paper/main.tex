@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Adv}{Adv}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\SC}{SC}
+\DeclareMathOperator{\GOE}{GOE}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+\newcommand{\rhosc}{\rho_{\mathrm{sc}}}
+\newcommand{\msc}{m_{\mathrm{sc}}}
+\newcommand{\Aring}{\mathring{A}}
+
+\title{\textbf{Sharp Degree--Noise Phase Transitions, Exact Chebyshev--OU Projector Drift Laws, Bounded-Advantage KL Contiguity, and Universal Dyson $\beta$-Ensemble Residual Theory}}
+
+\author{Lluis Eriksson\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Code, Lean~4 formal proofs, and exact rational certificates: \url{https://github.com/lluiseriksson/paper151-sharp-low-degree-spectral-tests} (tag \texttt{v1.0.0}). Manuscript and figures licensed under CC-BY-4.0; code, Lean~4 proofs, tests, and scripts under MIT.}}
+
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chen and Li~\cite{ChenLi2026LowDegree} proved that for the Gaussian orthogonal ensemble (GOE) null $Q_n$, vanishing low-degree advantage $\Adv_{\le D_n}(Q_n, P_n) = o(1)$ at logarithmic degree $D_n \ge C(T)\log n$ rules out every eigenvalue-based test after Ornstein--Uhlenbeck (OU) noise $\cU_T$ at any fixed level $T > 0$, whereas eigenvector tests can still succeed even down to a single eigenvector or in polynomial time for $T \le T_0$. We resolve the sharp quantitative, dynamical, information-theoretic, and $\beta$-universal structure of this phenomenon via four original theorems, supported by 20 constructive Lean~4.36.0 theorems (zero external imports, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero warnings) covering the finite algebraic, polynomial, rational, and Dirichlet-moment cores, 16 AST-audited zero-float exact-$\Z/\Q$ SHA-256 certificates, and 66 adversarial tests (MANIFEST SHA-256:\\ \texttt{64841ef157e4e4c7b28ec3bf14241f251732c7ecc192530dec26c223434f6984});\\ all asymptotic, analytic, free-probabilistic, and Dyson Brownian motion (DBM) estimates are proved in full detail in the manuscript:
+\textbf{(1) Sharp Degree--Noise Phase Transition at $D^*(T) = \frac{2}{T}\log n$ and Subordination--Bernstein Duality:}
+We prove the exact geometric duality $r^{-1}\Gamma_0 = \cE_{e^{T/2}}^+$ ($r=e^{-T/2}$) with vertices $\pm 2\cosh(T/2)$ and Pastur BBP outlier map $\Xi_r(r(\rho+\rho^{-1})) = r\rho + (r\rho)^{-1} > 2$ for $\rho > e^{T/2}$. Below $\frac{2}{T}\log n$, Banach contraction on the Chebyshev moment map yields an $O(n)$-invariant law $P_n$ with $\Adv_{\le D_n}(Q_n, P_n) = 0$ identically while $\lambda_{\max}(\cU_T P_n) \xrightarrow{\Prob} 2\cosh(\frac{\varepsilon T}{2}) > 2$ (proving $C(T) \ge 2/T$ in~\cite[Thm.~1.1, Cor.~1.5]{ChenLi2026LowDegree}), matched above by Chebyshev-square edge elimination $P_n\{\|X\|_{\op} \ge 2\cosh(\frac{1+\varepsilon}{2}T)\} \le 4n^{-M}$ and an explicit $n=6$ degree-5 Prouhet--Tarry--Escott separation witness ($5^6 \Delta p_6 = 604800$).
+\textbf{(2) Exact Chebyshev--OU Projector Drift Law, $T\log(1/T)$ vs.\ $T^{1/3}$ Dichotomy, and Cubic Improvement of $T_0$:}
+Via a 3-line Biane subordination generating-function identity $\E_{\mathrm{free}}[G(s_T; u) \mid s_0] = G(s_0; r u)$ and operator sandwiching, we prove $\frac{1}{n}\|\Pi_k(H_T)-\Pi_k(X_0)\|_F^2 \xrightarrow{L^1,\Prob} \cD(\alpha, T) := 2\sum_{m=1}^\infty (1 - e^{-mT/2}) c_m(\alpha)^2$, deriving the sharp asymptotic $\cD(\alpha,T) = 2\rhosc(E_\alpha)^2 T\log(1/T) + O_\alpha(T)$ against the worst-case Frobenius-ball scaling $\Theta_\alpha(T^{1/3})$, cubically improving the polynomial-time threshold $T_0$ in~\cite[Prop.~7.4, Thm.~1.4(b)]{ChenLi2026LowDegree} from $O(\varepsilon^3\eta^3\tau^6)$ to $\Omega_\alpha(\frac{\varepsilon\eta\tau^2}{\log(1/(\varepsilon\eta\tau^2))})$, alongside the exact $\alpha=1/2$ closed form and large-noise decay $2\alpha(1-\alpha)-\cD(\alpha,T) = 2c_1(\alpha)^2 e^{-T/2} + 2c_2(\alpha)^2 e^{-T} + O(e^{-3T/2})$.
+\textbf{(3) Bounded Low-Degree Advantage Implies Finite Symmetric KL and Mutual Contiguity:}
+Whenever $D_n \ge C(T)\log n$ and $\Adv_{\le D_n}(Q_n, P_n) \le B$ for any $B \ge 0$, symmetric KL stays bounded by $\cE(B, T) < \infty$ with decay $C_1(1+B)e^{-T}$ for $T \ge 3/2$, yielding mutual contiguity $\Spec(\cU_T P_n) \triangleleft\triangleright \Spec(Q_n)$, Bretagnolle--Huber non-vacuity $\limsup \dTV \le \sqrt{1-e^{-\cE(B,T)}} < 1$, and orthogonally-invariant and additive-Gaussian corollaries.
+\textbf{(4) Universal Dyson $\beta$-Ensemble Extension ($\beta \in \{1,2,4\}$) and Exact Finite-$n$ Fourth-Moment Spectral Residual Law:}
+We prove exact $\beta$-Gaussian entropy smoothing, planted residual law $L(X,\Pi_I(H))^2 \stackrel{d}{=} \frac{s}{\beta n}\chi^2_{\beta k(n-k)}$, exact finite-$n$ null residual mean $\frac{\beta k(n-k)}{(n-1)(\beta n+2)}\Tr(\Aring^2)$, an exact finite-$n$ fourth-moment variance identity in which $S_3 = \Tr(\Aring^3)$ cancels identically and reveals an $O(1/n)$ variance collapse from $\sim 2/(\beta n)$ on semicircle spectra to $\sim 8c^2/(\beta^2 n^2)$ on balanced involutions, and $\beta$-scaled eigenvector separation thresholds ($D_n = o(\beta n / \log n)$ for $k=1$; $\min(k,n-k) \ge \frac{C_T}{\beta}\log n$ under relabeling invariance).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The low-degree likelihood ratio method treats multivariate polynomials of degree $D_n = O(\log n)$ as a tractable proxy for polynomial-time hypothesis testing~\cite{KWB2022,HKKMT2026}. For an $n\times n$ real symmetric planted law $P_n$ and the GOE null $Q_n$ (independent centered Gaussians with variance $2/n$ on the diagonal and $1/n$ off the diagonal), the degree-$D$ advantage is
+\begin{equation}\label{eq:adv-def}
+  \Adv_{\le D}(Q_n, P_n) := \sup_{\substack{q : \deg q \le D \\ 0 < \Var_{Q_n} q < \infty}} \frac{|\E_{P_n} q - \E_{Q_n} q|}{\sqrt{\Var_{Q_n} q}},
+\end{equation}
+and the matrix Ornstein--Uhlenbeck (OU) channel $\cU_T P_n$ outputs $H_T = e^{-T/2}X + \sqrt{1-e^{-T}}\, W$ for independent $X \sim P_n$ and $W \sim Q_n$. Chen and Li~\cite{ChenLi2026LowDegree} recently established a fundamental dichotomy between eigenvalues and eigenvectors under $\cU_T$:
+\begin{itemize}
+  \item \textbf{Eigenvalue indistinguishability (\cite[Thm.~1.1]{ChenLi2026LowDegree}):} For every fixed $T > 0$, there exists $C(T) > 0$ such that if $D_n \ge C(T)\log n$ and $\Adv_{\le D_n}(Q_n, P_n) = o(1)$, then $\dTV(\Spec(\cU_T P_n), \Spec(Q_n)) = o(1)$.
+  \item \textbf{Eigenvector separation (\cite[Thm.~1.4]{ChenLi2026LowDegree}):} Even when $\Spec(\cU_t P_n) = \Spec(Q_n)$ identically for all $t \ge 0$, eigenvectors can defeat low-degree hardness: (a) a single noisy eigenvector distinguishes $\cU_T P_n$ from $Q_n$ at $D_n = o(n/\log n)$ (or $k$ eigenvectors with $C_T\log n \le k \le n - C_T\log n$ under relabeling invariance); and (b) for $D_n = \lfloor (\log n)^q\rfloor$ and $k = \lfloor \alpha n\rfloor$, embedding Mao's Boolean code~\cite{Mao2026} into an off-diagonal projector block yields a polynomial-time $\F_2$-rank test succeeding for $T \in (0, T_0]$.
+\end{itemize}
+
+Despite establishing this qualitative separation,~\cite{ChenLi2026LowDegree} leaves open four foundational questions that govern the exact thresholds, dynamics, and universality of low-degree spectral testing:
+(1)~What is the \emph{exact} sharp constant $C^*(T)$ multiplying $\log n$ in~\cite[Thm.~1.1]{ChenLi2026LowDegree}, and what analytic geometry links burn-in subordination to Chebyshev degree?
+(2)~How does the noisy top-$k$ eigenspace projector $\Pi_k(H_T)$ actually drift under OU noise relative to $\Pi_k(X_0)$, and does the worst-case $O(T^{1/3})$ Weyl bound in~\cite[Lem.~7.7]{ChenLi2026LowDegree} reflect typical GOE behavior?
+(3)~What survives when $\Adv_{\le D_n}(Q_n, P_n)$ is merely \emph{bounded} ($\le B$) rather than $o(1)$?
+(4)~How do both spectral smoothing and eigenvector residual laws depend on the Dyson symmetry index $\beta \in \{1, 2, 4\}$ (GOE, GUE, GSE) and finite-$n$ spectral moments?
+
+We resolve all four questions completely in Theorems~1--4 (summarized in Table~\ref{tab:summary}). Throughout, cross-references to~\cite{ChenLi2026LowDegree} are explicitly qualified (e.g.,~\cite[Lem.~7.7]{ChenLi2026LowDegree}) so they never collide with our own numbering.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of main theorems, constructive Lean~4.36.0 proofs (\texttt{lean/\allowbreak LowDegree\allowbreak Spectral\allowbreak Tests.lean}), and AST-audited zero-float SHA-256 certificates (\texttt{verification/\allowbreak verify\_\allowbreak low\_\allowbreak degree\_\allowbreak spectral.py}).}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}p{1.65cm}>{\raggedright\arraybackslash}p{7.7cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{1.85cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Core Mathematical Contribution} & \textbf{Lean~4} & \textbf{SHA-256} \\
+\midrule
+Theorem~1 & Subordination--Bernstein duality $r^{-1}\Gamma_0 = \cE_{e^{T/2}}^+$; sharp phase transition $D^*(T) = \frac{2}{T}\log n$ (Banach contraction below, Chebyshev-square elimination above); $n=6$ degree-5 PTE witness. & \texttt{thm01}--\texttt{thm05} & \texttt{C01}--\texttt{C04} \\
+Theorem~2 & Exact Chebyshev--OU projector drift $\cD(\alpha, T)$ via Biane subordination; $T\log(1/T)$ vs.\ $T^{1/3}$ dichotomy; cubic improvement of $T_0$ to $\Omega_\alpha(\frac{\varepsilon\eta\tau^2}{\log(1/(\varepsilon\eta\tau^2))})$. & \texttt{thm06}--\texttt{thm10} & \texttt{C05}--\texttt{C08} \\
+Theorem~3 & Bounded $\Adv_{\le D_n} \le B$ gives finite symmetric KL $\le \cE(B,T) \lesssim (1+B)e^{-T}$ ($T\ge 3/2$), mutual contiguity, Bretagnolle--Huber $\limsup \dTV < 1$, and corollaries. & \texttt{thm11}--\texttt{thm14} & \texttt{C09}--\texttt{C11} \\
+Theorem~4 & Dyson $\beta$-ensemble extension ($\beta\in\{1,2,4\}$), exact finite-$n$ null mean \& fourth-moment variance identity with $S_3$ cancellation, $O(1/n)$ involution collapse, $\beta$-scaled thresholds. & \texttt{thm15}--\texttt{thm20} & \texttt{C12}--\texttt{C16} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\texorpdfstring{Theorem 1: Sharp Phase Transition at $D^*(T) = \frac{2}{T}\log n$ and Subordination--Bernstein Duality}{Theorem 1: Sharp Phase Transition and Subordination--Bernstein Duality}}\label{sec:thm1}
+
+For $T > 0$, set $r := e^{-T/2} \in (0, 1)$ and $s := 1 - r^2 = 1 - e^{-T}$. Recall the standard semicircle transform $\msc(z) = \frac{1}{2}(-z + \sqrt{z^2-4})$ (branch $\sqrt{z^2-4} \sim z$ as $|z|\to\infty$), its rescaling $m_r(w) := m_{\SC_{r^2}}(w) = r^{-1}\msc(w/r)$, the Pastur map $\Xi_r(w) := w - s\, m_r(w)$, and the reference subordination boundary $\Gamma_0 = \{\omega_0(E) : E \in [-2,2]\}$ from~\cite[Eq.~(4.8)--(4.10)]{ChenLi2026LowDegree}, where $\omega_0(E) = \frac{1+r^2}{2}E + i\frac{1-r^2}{2}\sqrt{4-E^2}$. Denote by $\cE_{\rho_0}^+ := \{\zeta + \zeta^{-1} : |\zeta| = \rho_0,\, \Im\zeta \ge 0\}$ the upper half of the Bernstein ellipse of parameter $\rho_0 > 1$, and by $T_k, U_k$ the Chebyshev polynomials of the first and second kind ($T_k(\cos\theta)=\cos(k\theta)$, $U_k(\cos\theta)=\sin((k+1)\theta)/\sin\theta$) with rescaling $\psi_k(x) := \frac{2}{k}T_k(x/2)$ so $\psi_k'(x) = U_{k-1}(x/2)$~\cite[Eq.~(5.14)]{ChenLi2026LowDegree}.
+
+\begin{theorem}[Sharp Degree--Noise Phase Transition and Subordination--Bernstein Duality]\label{thm:phase}
+Let $T > 0$, $r = e^{-T/2}$, and $s = 1 - r^2$.
+\begin{enumerate}
+  \item[\textbf{(1)}] \textbf{Subordination--Bernstein geometric duality:} Under the rescaling $w = r z$, the reference subordination boundary $\Gamma_0$ maps onto the upper Bernstein half-ellipse
+  \begin{equation}\label{eq:bernstein-duality}
+    r^{-1}\Gamma_0 = \cE_{e^{T/2}}^+ = \{\zeta + \zeta^{-1} : |\zeta| = e^{T/2},\; \Im\zeta \ge 0\},
+  \end{equation}
+  with foci $\pm 2$ and real vertices $\pm 2\cosh(T/2)$. Moreover, for every $\rho > e^{T/2}$, the Pastur BBP outlier map sends $w = r(\rho + \rho^{-1})$ to
+  \begin{equation}\label{eq:bbp-map}
+    \Xi_r\bigl(r(\rho + \rho^{-1})\bigr) = r\rho + (r\rho)^{-1} > 2.
+  \end{equation}
+
+  \item[\textbf{(2)}] \textbf{Sharp impossibility below $\frac{2}{T}\log n$:} Fix any $\varepsilon \in (0, 1)$, set $\rho := e^{(1+\varepsilon)T/2}$, $\theta := \rho + \rho^{-1} = 2\cosh(\frac{1+\varepsilon}{2}T)$, and $D_n := \lfloor \frac{2}{(1+2\varepsilon)T}\log n \rfloor$. For all sufficiently large $n$, there exists an $O(n)$-invariant planted distribution $P_n$ on $n\times n$ real symmetric matrices, constructed on the GOE rigidity event $\cE_n$ via a Banach contraction for the Chebyshev moment map
+  \begin{equation}\label{eq:banach-map}
+    G_k(\delta) := \sum_{i=1}^{n-1}\bigl(\psi_k(\lambda_i + \delta_i) - \psi_k(\lambda_i)\bigr) = \psi_k(\lambda_n) - \psi_k(\theta) \qquad (1 \le k \le D_n),
+  \end{equation}
+  such that $\Adv_{\le D_n}(Q_n, P_n) = 0$ identically while $\lambda_{\max}(\cU_T P_n) \xrightarrow{\Prob} 2\cosh(\frac{\varepsilon T}{2}) > 2$, and hence $\dTV(\Spec(\cU_T P_n), \Spec(Q_n)) = 1 - o(1)$. In particular, $C(T) \ge 2/T$ in~\cite[Thm.~1.1, Cor.~1.5]{ChenLi2026LowDegree}, and $D_n = o(\log n)$ is impossible for every $T > 0$.
+
+  \item[\textbf{(3)}] \textbf{Matching Chebyshev-square edge elimination above $\frac{2}{T}\log n$:} For any $\varepsilon > 0$ and $M > 0$, if $D_n \ge 2\lceil \frac{(M+1)\log n}{(1+\varepsilon)T}\rceil$ and $\Adv_{\le D_n}(Q_n, P_n) \le 1$, testing the degree-$2k$ polynomial $q_k(B) := \Tr(T_k(B/2)^2)$ at $k = \lceil \frac{(M+1)\log n}{(1+\varepsilon)T}\rceil$ yields, for all sufficiently large $n$,
+  \begin{equation}\label{eq:edge-elim}
+    P_n\Bigl\{\|X\|_{\op} \ge 2\cosh\Bigl(\frac{1+\varepsilon}{2}T\Bigr)\Bigr\} \le 4 n^{-M}.
+  \end{equation}
+
+  \item[\textbf{(4)}] \textbf{Finite-$n$ rational witness:} At $n = 6$, the spectra $A = \frac{1}{5}(-10,-9,-1,1,9,10)$ and $B = \frac{1}{5}(-11,-6,-5,5,6,11)$ form a degree-5 Prouhet--Tarry--Escott pair with identical power sums $p_1,\dots,p_5$, while $5^6(p_6(B)-p_6(A)) = 604800$, $\|A\|_{\op} = 2$, and $\|B\|_{\op} = 11/5 > 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (1).} Writing $E = 2\cos\phi$ ($\phi \in [0,\pi]$) in $\omega_0(E)$ gives
+\[
+  r^{-1}\omega_0(2\cos\phi) = (r^{-1}+r)\cos\phi + i(r^{-1}-r)\sin\phi = \zeta + \zeta^{-1}, \qquad \zeta := r^{-1}e^{i\phi} = e^{T/2+i\phi},
+\]
+proving~\eqref{eq:bernstein-duality} with real vertices $\pm(e^{T/2}+e^{-T/2}) = \pm 2\cosh(T/2)$. For $\rho > e^{T/2} = r^{-1}$, $\msc(\rho+\rho^{-1}) = -\rho^{-1}$ gives $m_r(r(\rho+\rho^{-1})) = -(r\rho)^{-1}$, so
+\[
+  \Xi_r(r(\rho+\rho^{-1})) = r(\rho+\rho^{-1}) + (1-r^2)(r\rho)^{-1} = r\rho + (r\rho)^{-1} > 2
+\]
+since $r\rho > 1$ (Fig.~\ref{fig:fig1}(a)).
+
+\textbf{Part (2).} Let $Y \sim Q_n$ have ordered eigenvalues $\lambda_1 \le \dots \le \lambda_n$, and let $\cE_n := \{\lambda \in \mathcal{R}_{n,\eta}\}$ be the GOE rigidity event $|\lambda_i - \gamma_i| \le n^{-2/3+\eta}\hat{i}^{-1/3}$ ($\hat{i} = \min(i, n+1-i)$) with $\eta := 1/100$, so $Q_n(\cE_n) \ge 1 - n^{-10}$ by~\cite{EYY2012}. On $\cE_n^c$, set $\tilde{\lambda} = \lambda$. On $\cE_n$, we seek $\delta = (\delta_1,\dots,\delta_{n-1}) \in \R^{n-1}$ solving $G(\delta) = b$, where $G(\delta) = (G_1(\delta),\dots,G_{D_n}(\delta))$ and $b_k := \psi_k(\lambda_n) - \psi_k(\theta)$.
+
+Since $\theta/2 = \frac{\rho+\rho^{-1}}{2}$, the Chebyshev identity $T_k(\frac{\rho+\rho^{-1}}{2}) = \frac{\rho^k+\rho^{-k}}{2}$ yields $\psi_k(\theta) = \frac{\rho^k+\rho^{-k}}{k}$. On $\cE_n$, $|\lambda_n - 2| \le n^{-2/3+\eta}$, so $|\psi_k(\lambda_n)| \le 3/k$ for $k \le D_n$. With $\alpha := \frac{1+\varepsilon}{1+2\varepsilon} = 1 - \sigma$ ($\sigma := \frac{\varepsilon}{1+2\varepsilon} > 0$), we have $\rho^{D_n} \le n^\alpha = n^{1-\sigma}$ and thus $\|b\|_2 \le C_\varepsilon n^{1-\sigma}$.
+
+Let $J := D G(0) \in \R^{D_n \times (n-1)}$ have entries $J_{k,i} = \psi_k'(\lambda_i) = U_{k-1}(\lambda_i/2)$. On $\cE_n$, $\sum_{i=1}^{n-1}|\lambda_i - \gamma_i| \le c n^\eta$, and since $|U_{k-1}(x/2)| \le 2k$ and $|U_{k-1}'(x/2)| \le c k^3$ on $[-2 - n^{-1/2}, 2 + n^{-1/2}]$, comparing $\frac{1}{n} J J^T$ first to the classical-location sum and then to $\int_{-2}^2 U_{k-1}(x/2)U_{\ell-1}(x/2)\rhosc(x)\,dx = \delta_{k,\ell}$ (with quadrature error $O(D_n^4/n)$ and missing $i=n$ term $O(D_n^2/n)$) gives
+\[
+  \Bigl\|\frac{1}{n} J J^T - I_{D_n}\Bigr\|_{\op} \le \Bigl\|\frac{1}{n} J J^T - I_{D_n}\Bigr\|_F \le c D_n^5 n^{-1+\eta} \longrightarrow 0.
+\]
+Hence for large $n$, $\frac{1}{2}I_{D_n} \preceq \frac{1}{n} J J^T \preceq \frac{3}{2}I_{D_n}$, so the right inverse $J^+ := J^T(J J^T)^{-1}$ satisfies $J J^+ = I_{D_n}$ and $\|J^+\|_{\op} \le \sqrt{2/n}$. Moreover, every row of $J^T$ has Euclidean norm at most $(\sum_{k=1}^{D_n}(2k)^2)^{1/2} \le 2D_n^{3/2}$, so for any $u \in \R^{D_n}$ and $\delta(u) := J^+ u$,
+\[
+  \|\delta(u)\|_2 \le \sqrt{\frac{2}{n}}\|u\|_2, \qquad
+  \|\delta(u)\|_\infty \le 2 D_n^{3/2} \cdot \frac{2}{n}\|u\|_2 = \frac{4 D_n^{3/2}}{n}\|u\|_2.
+\]
+Set $R_0 := 2\|b\|_2 \le 2C_\varepsilon n^{1-\sigma}$ and consider the closed ball $\cB := \{u \in \R^{D_n} : \|u\|_2 \le R_0\}$. For $u \in \cB$, $\|\delta(u)\|_\infty \le 8 C_\varepsilon D_n^{3/2} n^{-\sigma} = o(1)$, so every segment $[\lambda_i, \lambda_i + \delta(u)_i]$ remains inside $[-2 - o(1), 2 + o(1)]$, where $|\psi_k''(x)| = \frac{1}{2}|U'_{k-1}(x/2)| \le c D_n^3$ uniformly for $k \le D_n$. Define $\Phi(u) := b - (G(J^+ u) - u)$. Since $J J^+ = I_{D_n}$, $D\Phi(u) = -(D G(J^+ u) - J) J^+$. For $u, v \in \cB$ and $\delta_t := J^+(v + t(u-v))$,
+\[
+  |\Phi_k(u) - \Phi_k(v)| \le c D_n^3 \sup_{t\in[0,1]} \|\delta_t\|_2 \cdot \|J^+(u-v)\|_2 \le \frac{2c D_n^3 R_0}{n}\|u - v\|_2.
+\]
+Summing the squares over $1 \le k \le D_n$ gives the Lipschitz bound
+\[
+  \|\Phi(u) - \Phi(v)\|_2 \le \frac{2c D_n^{7/2} R_0}{n}\|u - v\|_2 \le C'_\varepsilon (\log n)^{7/2} n^{-\sigma} \|u - v\|_2 \le \frac{1}{2}\|u - v\|_2
+\]
+for all sufficiently large $n$. Since $\|\Phi(0)\|_2 = \|b\|_2 = R_0/2$, $\Phi(\cB) \subseteq \cB$. By the Banach fixed-point theorem, $\Phi$ has a unique fixed point $u^* = \lim_{m\to\infty}\Phi^m(0) \in \cB$, which is Borel measurable (indeed continuous) in $\lambda \in \cE_n$ and satisfies $G(J^+ u^*) = b$, i.e.\ $\sum_{i=1}^{n-1}\psi_k(\lambda_i + \delta^*_i) + \psi_k(\theta) = \sum_{i=1}^n \psi_k(\lambda_i)$ for all $1 \le k \le D_n$.
+
+Define $X = O \diag(\tilde{\lambda}) O^T \sim P_n$ with $\tilde{\lambda} = (\lambda_1 + \delta^*_1, \dots, \lambda_{n-1} + \delta^*_{n-1}, \theta)$ on $\cE_n$, $\tilde{\lambda} = \lambda$ on $\cE_n^c$, and $O \in O(n)$ Haar-distributed independent of $Y$. Then $\Tr\psi_k(X) = \Tr\psi_k(Y)$ almost surely for every $1 \le k \le D_n$. By the First Fundamental Theorem for $O(n)$, every $O(n)$-invariant polynomial of degree $\le D_n$ is a polynomial in $\{\Tr\psi_k(X) : 1 \le k \le D_n\}$, so for any polynomial $q$ of degree $\le D_n$ (using $O$-averaging $Aq(B) = \int q(OBO^T)\,dO$),
+\[
+  \E_{P_n}[q(X)] = \E_{P_n}[Aq(X)] = \E_{Q_n}[Aq(Y)] = \E_{Q_n}[q(Y)],
+\]
+proving $\Adv_{\le D_n}(Q_n, P_n) = 0$ identically!
+
+To find $\lambda_{\max}(H)$ for $H = r X + \sqrt{s}\, W \sim \cU_T P_n$, orthogonal invariance of $W \sim Q_n$ gives $H \stackrel{d}{=} r\diag(\tilde{\lambda}) + \sqrt{s}\, W$. Partitioning into $\{1,\dots,n-1\}\times\{n\}$ yields
+\[
+  H \stackrel{d}{=} \begin{pmatrix} H_0 & v \\ v^T & h_{nn} \end{pmatrix}, \qquad h_{nn} = r\theta + \sqrt{s}\, W_{nn}, \quad v = \sqrt{s}\,(W_{1n},\dots,W_{n-1,n})^T \sim N\Bigl(0, \frac{s}{n}I_{n-1}\Bigr),
+\]
+with $v$ independent of $(H_0, h_{nn})$. On $\cE_n$, $H_0 = H_{0,\GOE} + r\diag(\delta^*_1,\dots,\delta^*_{n-1})$, where $H_{0,\GOE}$ is the $(n-1)\times(n-1)$ principal submatrix of $r\diag(\lambda) + \sqrt{s}\, W \sim Q_n$. By Cauchy interlacing and~\cite[Eq.~(4.1)]{ChenLi2026LowDegree}, $\|H_{0,\GOE}\|_{\op} \le 2 + n^{-1/2}$ w.h.p.; since $\|\delta^*\|_\infty \to 0$, Weyl's inequality gives $\|H_0\|_{\op} \le 2 + o_{\Prob}(1)$. For $z > \|H_0\|_{\op}$, $z \in \Spec(H)$ iff the Schur complement
+\[
+  f_n(z) := z - h_{nn} - v^T (z I_{n-1} - H_0)^{-1} v = 0.
+\]
+Conditioning on $H_0$, $\E[v^T(zI - H_0)^{-1}v \mid H_0] = -\frac{s(n-1)}{n} m_{H_0}(z)$ and $\Var(v^T(zI-H_0)^{-1}v \mid H_0) = \frac{2s^2}{n^2}\Tr(zI-H_0)^{-2} \to 0$ uniformly on compact subsets of $(2,\infty)$. Since $m_{H_0}(z) \xrightarrow{\Prob} \msc(z)$, $f_n(z)$ converges in probability to $f(z) := z - r\theta + s\,\msc(z)$, which is strictly increasing on $(2,\infty)$ and satisfies, at $z_* := r\rho + (r\rho)^{-1} = 2\cosh(\frac{\varepsilon T}{2}) > 2$ (where $\msc(z_*) = -(r\rho)^{-1}$),
+\[
+  f(z_*) = r\rho + (r\rho)^{-1} - r(\rho + \rho^{-1}) - (1-r^2)(r\rho)^{-1} = 0.
+\]
+Hence $\lambda_{\max}(H) \xrightarrow{\Prob} 2\cosh(\frac{\varepsilon T}{2}) > 2$, while $\lambda_{\max}(Q_n) \xrightarrow{\Prob} 2$, giving $\dTV(\Spec(\cU_T P_n), \Spec(Q_n)) = 1 - o(1)$ (Fig.~\ref{fig:fig1}(b)).
+
+\textbf{Part (3).} With $k = \lceil \frac{(M+1)\log n}{(1+\varepsilon)T}\rceil$, $q_k(B) = \Tr(T_k(B/2)^2) = \frac{n}{2} + \frac{1}{2}\Tr T_{2k}(B/2)$ has degree $2k \le D_n$. Under $Q_n$, $\E_{Q_n}[q_k(W)] = \frac{n}{2} + O((\log n)^2)$ and truncating at $2+n^{-1/2}$ as in~\cite[Lem.~5.4]{ChenLi2026LowDegree} (Lipschitz constant $2k^2$ for $T_{2k}(\cdot/2)$ on $[-2-n^{-1/2},2+n^{-1/2}]$) gives $\Var_{Q_n}(q_k(W)) = O(k^4) = O((\log n)^4)$. Thus for large $n$ and $\Adv_{\le D_n} \le 1$, $\E_{P_n}[q_k(X)] \le \E_{Q_n}[q_k(W)] + \sqrt{\Var_{Q_n}(q_k(W))} \le n$. On $\{\|X\|_{\op} \ge 2\cosh(\frac{1+\varepsilon}{2}T)\}$, at least one eigenvalue has $|T_k(\lambda_i/2)| \ge \cosh(k\frac{1+\varepsilon}{2}T) \ge \frac{1}{2}e^{k(1+\varepsilon)T/2}$, so $q_k(X) \ge \frac{1}{4}e^{k(1+\varepsilon)T} \ge \frac{1}{4}n^{M+1}$. Markov's inequality gives~\eqref{eq:edge-elim}.
+
+\textbf{Part (4).} Direct exact integer evaluation (Lean~4 \texttt{thm04}; certificate \texttt{C02}) verifies $p_k(A) = p_k(B)$ for $k=1,\dots,5$ and $5^6(p_6(B)-p_6(A)) = 604800$.
+\end{proof}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_phase_transition_subordination.png}
+  \caption{Theorem~1 geometry and phase boundary. (a)~Subordination--Bernstein ellipses $r^{-1}\Gamma_0 = \cE_{e^{T/2}}^+$ and Pastur BBP outlier map $\Xi_r$. (b)~Sharp transition $D^*(T) = \frac{2}{T}\log n$ separating the Banach-contraction impossibility regime from Chebyshev-square edge elimination.}
+  \label{fig:fig1}
+\end{figure}
+
+\section{\texorpdfstring{Theorem 2: Chebyshev--OU Projector Drift Law, $T\log(1/T)$ vs.\ $T^{1/3}$ Dichotomy, and Cubic Improvement of $T_0$}{Theorem 2: Chebyshev--OU Projector Drift Law, T log(1/T) vs. T\string^(1/3) Dichotomy, and Cubic Improvement of T0}}\label{sec:thm2}
+
+Let $\alpha \in (0, 1)$, $k = \lfloor \alpha n \rfloor$, and define the semicircle quantile $E_\alpha \in (-2, 2)$ by $\int_{E_\alpha}^2 \rhosc(x)\,dx = \alpha$, parameterized via $E_\alpha = 2\cos\phi_\alpha$ ($\phi_\alpha \in (0, \pi)$) so $\frac{\phi_\alpha - \sin\phi_\alpha\cos\phi_\alpha}{\pi} = \alpha$ and $\rhosc(E_\alpha) = \frac{\sin\phi_\alpha}{\pi}$. Let
+\begin{equation}\label{eq:cm-def}
+  c_m(\alpha) := \int_{E_\alpha}^2 U_m(x/2)\rhosc(x)\,dx = \frac{1}{\pi}\Bigl(\frac{\sin(m\phi_\alpha)}{m} - \frac{\sin((m+2)\phi_\alpha)}{m+2}\Bigr) \qquad (m \ge 1),
+\end{equation}
+and $c_0(\alpha) = \alpha$, so Parseval's identity in $L^2(\SC_1)$ gives $\sum_{m=1}^\infty c_m(\alpha)^2 = \alpha(1-\alpha)$. For independent $X_0, W \sim Q_n$, let $H_T = e^{-T/2}X_0 + \sqrt{1-e^{-T}}\, W$, and let $\Pi_k(B)$ denote the orthogonal projector onto the top $k$ eigenvectors of $B$.
+
+\begin{theorem}[Exact Chebyshev--OU Projector Drift Law and Dichotomy]\label{thm:drift}
+Fix $\alpha \in (0, 1)$ and $k = \lfloor \alpha n \rfloor$.
+\begin{enumerate}
+  \item[\textbf{(1)}] \textbf{Exact asymptotic projector drift:} For every fixed $T > 0$,
+  \begin{equation}\label{eq:drift-law}
+    \frac{1}{n}\|\Pi_k(H_T) - \Pi_k(X_0)\|_F^2 \xrightarrow{L^1,\, \Prob} \cD(\alpha, T) := 2\sum_{m=1}^\infty (1 - e^{-mT/2})\, c_m(\alpha)^2.
+  \end{equation}
+  In particular, at $\alpha = 1/2$ ($E_{1/2} = 0$, $\phi_{1/2} = \pi/2$), $c_{2j}(1/2) = 0$ and $c_{2j+1}(1/2) = \frac{4(-1)^j(j+1)}{\pi(2j+1)(2j+3)}$, yielding $\sum_{j=0}^\infty c_{2j+1}(1/2)^2 = \frac{1}{4}$ and
+  \begin{equation}\label{eq:drift-half}
+    \cD\Bigl(\frac{1}{2}, T\Bigr) = \frac{32}{\pi^2}\sum_{j=0}^\infty (1 - e^{-(2j+1)T/2})\frac{(j+1)^2}{(2j+1)^2(2j+3)^2}.
+  \end{equation}
+
+  \item[\textbf{(2)}] \textbf{Sharp $T\log(1/T)$ vs.\ $T^{1/3}$ dichotomy:} As $T \downarrow 0$,
+  \begin{equation}\label{eq:small-T-drift}
+    \cD(\alpha, T) = 2\rhosc(E_\alpha)^2\, T\log(1/T) + O_\alpha(T).
+  \end{equation}
+  By contrast, over the Frobenius ball of squared radius $nT$, on the GOE rigidity event for $X_0$ (and all $T \in (0, T_0(\alpha)]$), the worst-case projector drift satisfies
+  \begin{equation}\label{eq:frob-worst}
+    \sup_{\|H - X_0\|_F^2 \le nT} \frac{1}{n}\|\Pi_k(H) - \Pi_k(X_0)\|_F^2 = \Theta_\alpha(T^{1/3}),
+  \end{equation}
+  with the lower bound attained explicitly by swapping $m = \lfloor c_\alpha n T^{1/3}\rfloor$ eigenpairs across $E_\alpha$.
+
+  \item[\textbf{(3)}] \textbf{Cubic improvement of the polynomial-time noise threshold:} Replacing the deterministic Weyl bound in~\cite[Lem.~7.7]{ChenLi2026LowDegree} by~\eqref{eq:drift-law}--\eqref{eq:small-T-drift} improves the admissible noise threshold $T_0$ in~\cite[Prop.~7.4, Thm.~1.4(b)]{ChenLi2026LowDegree} from $O(\varepsilon^3\eta^3\tau^6)$ to
+  \begin{equation}\label{eq:cubic-T0}
+    T_0 = \Omega_\alpha\Bigl(\frac{\varepsilon\eta\tau^2}{\log(1/(\varepsilon\eta\tau^2))}\Bigr).
+  \end{equation}
+
+  \item[\textbf{(4)}] \textbf{Large-noise exponential relaxation:} As $T \to \infty$,
+  \begin{equation}\label{eq:large-T-drift}
+    2\alpha(1-\alpha) - \cD(\alpha, T) = 2 c_1(\alpha)^2 e^{-T/2} + 2 c_2(\alpha)^2 e^{-T} + O(e^{-3T/2}),
+  \end{equation}
+  where $c_1(\alpha) = \frac{4}{3\pi}\sin^3\phi_\alpha = \frac{1}{6\pi}(4 - E_\alpha^2)^{3/2}$ and $c_2(\alpha) = \frac{2}{\pi}\sin^3\phi_\alpha\cos\phi_\alpha$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (1).} Let $(s_0, s_T)$ be a stationary free OU pair $s_T = r s_0 + \sqrt{s}\, s'$ with $r = e^{-T/2}$, $s = 1 - r^2$, and $s_0, s'$ free standard semicircular elements in $(\mathcal{A}, \tau)$~\cite{Biane1998Processes}. Consider the Chebyshev generating function $G(x; u) := \sum_{m=0}^\infty u^m U_m(x/2) = (1 - ux + u^2)^{-1} = -\frac{1}{u}(x - z(u))^{-1}$ for $0 < |u| < 1$, where $z(u) := u + u^{-1}$. Since $\msc(z(u)) = -u$, the free subordination relation $\E_{\mathrm{free}}[(s_T - z)^{-1}\mid s_0] = (r s_0 - \omega_0(z))^{-1}$~\cite{Biane1997FreeConvolution,Biane1998Processes} and $\omega_0(z(u)) = u + u^{-1} + (1-r^2)(-u) = r(ru + (ru)^{-1}) = r\,z(ru)$ yield in three lines:
+\[
+  \E_{\mathrm{free}}[G(s_T; u) \mid s_0] = -\frac{1}{u}\bigl(r s_0 - r z(ru)\bigr)^{-1} = -\frac{1}{ru}\bigl(s_0 - z(ru)\bigr)^{-1} = G(s_0; r u).
+\]
+Comparing coefficients of $u^m$ gives $\E_{\mathrm{free}}[U_m(s_T/2)\mid s_0] = r^m U_m(s_0/2)$ for every $m \ge 0$, so for any $f \in L^2(\SC_1)$ with $f = \sum_{m=0}^\infty a_m U_m(\cdot/2)$,
+\[
+  \tau\bigl(f(s_T) f(s_0)\bigr) = \sum_{m=0}^\infty e^{-mT/2} a_m^2.
+\]
+For any fixed polynomial $P$, Voiculescu's asymptotic freeness and Gaussian concentration for $(X_0, W)$ give $\frac{1}{n}\Tr(P(H_T)P(X_0)) \xrightarrow{L^2,\Prob} \tau(P(s_T)P(s_0))$. To pass to $\Pi_k$, fix $\delta > 0$ and pick continuous bump cutoffs $0 \le \varphi_\delta^- \le \mathbf{1}_{[E_\alpha+\delta,\infty)} \le \mathbf{1}_{[E_\alpha-\delta,\infty)} \le \varphi_\delta^+ \le 1$. By GOE rigidity~\cite{EYY2012} for both $X_0$ and $H_T$, with probability $1 - n^{-M}$ we have $0 \preceq \varphi_\delta^-(X_0) \preceq \Pi_k(X_0) \preceq \varphi_\delta^+(X_0)$ and $0 \preceq \varphi_\delta^-(H_T) \preceq \Pi_k(H_T) \preceq \varphi_\delta^+(H_T)$. Operator sandwiching (using $\Tr(AB) \ge 0$ for PSD $A,B\succeq 0$, Lean~4 \texttt{thm07}) then yields
+\[
+  \frac{1}{n}\Tr\bigl(\varphi_\delta^-(H_T)\varphi_\delta^-(X_0)\bigr) \le \frac{1}{n}\Tr\bigl(\Pi_k(H_T)\Pi_k(X_0)\bigr) \le \frac{1}{n}\Tr\bigl(\varphi_\delta^+(H_T)\varphi_\delta^+(X_0)\bigr).
+\]
+Approximating $\varphi_\delta^\pm$ uniformly on $[-3, 3]$ by polynomials (while $\|X_0\|_{\op}, \|H_T\|_{\op} \le 3$ w.h.p.) and letting $\delta \downarrow 0$ shows $\frac{1}{n}\Tr(\Pi_k(H_T)\Pi_k(X_0)) \xrightarrow{\Prob} \sum_{m=0}^\infty e^{-mT/2} c_m(\alpha)^2$. Since $\frac{1}{n}\|\Pi_k(H_T)-\Pi_k(X_0)\|_F^2 = \frac{2k}{n} - \frac{2}{n}\Tr(\Pi_k(H_T)\Pi_k(X_0)) \in [0, 2]$ and $\sum_{m=0}^\infty c_m(\alpha)^2 = \alpha$, we obtain~\eqref{eq:drift-law} in probability and $L^1$. Direct trigonometric integration of~\eqref{eq:cm-def} at $\phi_{1/2} = \pi/2$ gives~\eqref{eq:drift-half} (Fig.~\ref{fig:fig2}(a)).
+
+\textbf{Part (2).} From~\eqref{eq:cm-def}, $\sin(m\phi_\alpha) - \sin((m+2)\phi_\alpha) = -2\sin(\phi_\alpha)\cos((m+1)\phi_\alpha)$ and $\rhosc(E_\alpha) = \frac{\sin\phi_\alpha}{\pi}$ yield
+\begin{align*}
+  c_m(\alpha) &= -\frac{2\rhosc(E_\alpha)}{m}\cos((m+1)\phi_\alpha) + O\Bigl(\frac{1}{m^2}\Bigr), \\
+  c_m(\alpha)^2 &= \frac{2\rhosc(E_\alpha)^2}{m^2}\bigl(1 + \cos(2(m+1)\phi_\alpha)\bigr) + O\Bigl(\frac{1}{m^3}\Bigr).
+\end{align*}
+Splitting $\sum_{m=1}^\infty \frac{1-e^{-mT/2}}{m^2}$ at $M = \lfloor 2/T \rfloor$ gives $\frac{T}{2}\sum_{m=1}^M \frac{1}{m} + O(T) = \frac{1}{2}T\log(1/T) + O(T)$, multiplying by $4\rhosc(E_\alpha)^2$ to yield $2\rhosc(E_\alpha)^2 T\log(1/T) + O_\alpha(T)$. For the oscillatory sum $\sum_{m=1}^\infty \frac{1-e^{-mT/2}}{m^2}\cos(2(m+1)\phi_\alpha)$, the weights $a_m := \frac{1-e^{-mT/2}}{m^2}$ are strictly decreasing in $m \ge 1$ (since $2(1-e^{-y}) - y e^{-y} > 0$ for all $y > 0$), and the partial sums of $\cos(2(m+1)\phi_\alpha)$ are uniformly bounded by $(\sin\phi_\alpha)^{-1}$ for $\phi_\alpha \in (0, \pi)$, so Abel summation bounds the oscillatory series by $\frac{a_1}{\sin\phi_\alpha} = O_\alpha(T)$. The $O(1/m^3)$ remainder is at most $\frac{T}{2}\sum_{m=1}^\infty O(m^{-2}) = O_\alpha(T)$, proving~\eqref{eq:small-T-drift}.
+
+For the Frobenius ball~\eqref{eq:frob-worst}, let $X_0 = \sum_i \lambda_i x_i x_i^T$ and $H = \sum_j \mu_j y_j y_j^T$ with $\|H - X_0\|_F^2 \le nT$. Expanding $\Tr((H - X_0)^2)$ in $(x_i, y_j)$ gives the exact cross-cut identity (Lean~4 \texttt{thm09}, certificate \texttt{C07})
+\[
+  \|H - X_0\|_F^2 = \sum_{i,j=1}^n (\mu_j - \lambda_i)^2 (y_j^T x_i)^2.
+\]
+For $w = T^{1/3}$, let $S_0 := \{i \le n-k : \lambda_i > \lambda_{n-k} - w\}$ and $B := \{j > n-k : \mu_j < \lambda_{n-k} - w/2\}$. On the GOE rigidity event, $|S_0| \le C_\alpha n w$. By Hoffman--Wielandt, $\frac{w^2}{4}|B| \le \sum_{j=1}^n (\mu_j - \lambda_j)^2 \le nT$, so $|B| \le \frac{4nT}{w^2}$. For $i \le n-k < j$ with $i \notin S_0$ and $j \notin B$, $\mu_j - \lambda_i \ge w/2$, so
+\[
+  \frac{1}{n}\|\Pi_k(H) - \Pi_k(X_0)\|_F^2 = \frac{2}{n}\sum_{i \le n-k < j}(y_j^T x_i)^2 \le \frac{2|S_0|}{n} + \frac{2|B|}{n} + \frac{8\|H-X_0\|_F^2}{n w^2} \le (2C_\alpha + 16)T^{1/3}.
+\]
+Conversely, swapping the $m = \lfloor c_\alpha n T^{1/3}\rfloor$ pairs $(x_{n-k+1-r}, x_{n-k+r})$ across $E_\alpha$ gives $\|H-X_0\|_F^2 = 2\sum_{r=1}^m (\lambda_{n-k+r} - \lambda_{n-k+1-r})^2 \le C'_\alpha \frac{m^3}{n^2} \le nT$ (Lean~4 \texttt{thm10}) while $\frac{1}{n}\|\Pi_k(H)-\Pi_k(X_0)\|_F^2 = \frac{2m}{n} = \Omega_\alpha(T^{1/3})$.
+
+\textbf{Part (3).} In~\cite[Lem.~7.7]{ChenLi2026LowDegree}, $X_0 = O Y O^T$ with $Y \sim Q_n$ and $W \sim Q_n$ independent of $(Y, Z, O)$. Setting $\widetilde{W} := O^T W O \sim Q_n$ (independent of $Y$), orthogonal invariance of the Frobenius norm gives $\|\Pi_k(rX_0 + \sqrt{s}\, W) - \Pi_k(X_0)\|_F^2 = \|\Pi_k(rY + \sqrt{s}\,\widetilde{W}) - \Pi_k(Y)\|_F^2 = n(\cD(\alpha, T) + o_{\Prob}(1))$ by Part~(1). Substituting $n\cD(\alpha, T) \le C_\alpha n T\log(1/T)$ for $4n\delta^{2/3}$ ($\delta = 6\sqrt{T_0}$) in the entry-counting step~\cite[p.~56]{ChenLi2026LowDegree} weakens the constraint $\delta^{2/3} \le c_\alpha \varepsilon \eta \tau^2$ to $T\log(1/T) \le c'_\alpha \varepsilon \eta \tau^2$, yielding~\eqref{eq:cubic-T0}.
+
+\textbf{Part (4).} Using $\sum_{m=1}^\infty c_m(\alpha)^2 = \alpha(1-\alpha)$, $2\alpha(1-\alpha) - \cD(\alpha, T) = 2\sum_{m=1}^\infty e^{-mT/2}c_m(\alpha)^2$, and evaluating~\eqref{eq:cm-def} at $m=1,2$ yields~\eqref{eq:large-T-drift} (Fig.~\ref{fig:fig2}(b)).
+\end{proof}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_projector_drift_dichotomy.png}
+  \caption{Theorem~2 projector drift. (a)~Exact $\cD(\alpha, T)$ vs.\ $2\rhosc(E_\alpha)^2 T\log(1/T)$ asymptotic, $n=320$ GOE simulation, and worst-case $\Theta_\alpha(T^{1/3})$ Frobenius ball. (b)~Large-noise exponential decay $2\alpha(1-\alpha)-\cD(\alpha,T)$ matching $2c_1(\alpha)^2 e^{-T/2}$.}
+  \label{fig:fig2}
+\end{figure}
+
+\section{Theorem 3: Bounded Advantage, Finite Symmetric KL, and Mutual Contiguity}\label{sec:thm3}
+
+We next analyze what survives of~\cite[Thm.~1.1]{ChenLi2026LowDegree} when $\Adv_{\le D_n}(Q_n, P_n)$ does not vanish, but remains bounded by an arbitrary finite constant $B \ge 0$. Recall that probability laws $\mu_n, \nu_n$ are \emph{mutually contiguous} ($\mu_n \triangleleft\triangleright \nu_n$) if $\mu_n(A_n) \to 0 \iff \nu_n(A_n) \to 0$ for every sequence of measurable events $A_n$.
+
+\begin{theorem}[Bounded Advantage Implies Finite Symmetric KL and Mutual Contiguity]\label{thm:kl-contiguity}
+Fix $T > 0$ and $B \ge 0$. There exists $C(T) > 0$ (which may be chosen as a single universal constant $C_0$ for all $T \ge 3/2$) and a finite bound $\cE(B, T) < \infty$ satisfying $\cE(B, T) \le C_1 (1 + B) e^{-T}$ for all $T \ge 3/2$ such that if $D_n \ge C(T)\log n$ and $\Adv_{\le D_n}(Q_n, P_n) \le B$ for all large $n$, then:
+\begin{enumerate}
+  \item[\textbf{(1)}] \textbf{Finite symmetric KL divergence and exponential large-noise decay:}
+  \begin{equation}\label{eq:sym-kl}
+    \limsup_{n\to\infty} \max\Bigl\{\Ent\bigl(\Spec(\cU_T P_n)\mid \Spec(Q_n)\bigr),\; \Ent\bigl(\Spec(Q_n)\mid \Spec(\cU_T P_n)\bigr)\Bigr\} \le \cE(B, T).
+  \end{equation}
+  \item[\textbf{(2)}] \textbf{Mutual contiguity:} $\Spec(\cU_T P_n) \triangleleft\triangleright \Spec(Q_n)$.
+  \item[\textbf{(3)}] \textbf{Impossibility of strong spectral detection:} By the Bretagnolle--Huber inequality,
+  \begin{equation}\label{eq:bh-bound}
+    \limsup_{n\to\infty} \dTV\bigl(\Spec(\cU_T P_n), \Spec(Q_n)\bigr) \le \sqrt{1 - e^{-\cE(B, T)}} < 1,
+  \end{equation}
+  and for $T \ge 3/2$, $\limsup_{n\to\infty} \dTV(\Spec(\cU_T P_n), \Spec(Q_n)) \le \sqrt{C_1(1+B)}\, e^{-T/2}$.
+  \item[\textbf{(4)}] \textbf{Full-matrix and additive-Gaussian corollaries:}
+  \textbf{(a)} If $P_n$ is invariant under orthogonal conjugation, then $\cU_T P_n \triangleleft\triangleright Q_n$ and $\limsup_{n\to\infty} \dTV(\cU_T P_n, Q_n) \le \sqrt{1 - e^{-\cE(B,T)}} < 1$.
+  \textbf{(b)} For $P_{n,\lambda} = \mathrm{Law}(\lambda S_n + W)$ ($W \sim Q_n$ independent of $S_n$) with $\Adv_{\le D_n}(Q_n, P_{n,\lambda}) \le B$ and $D_n \ge C(2\log(\lambda/\lambda'))\log n$, every $\lambda' \in (0, \lambda)$ satisfies $\Spec(P_{n,\lambda'}) \triangleleft\triangleright \Spec(Q_n)$ and~\eqref{eq:bh-bound} with $T = 2\log(\lambda/\lambda')$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (1).} First observe that the burn-in rigidity~\cite[Lem.~4.1, Lem.~4.2, Prop.~4.10]{ChenLi2026LowDegree} and homogenization reduction~\cite[Prop.~5.1, Lem.~5.2, Lem.~5.3]{ChenLi2026LowDegree} require only $\Adv_{\le D_n}(Q_n, P_n) \le B$ (replacing $1$ by $B$ multiplies the $L^2$-transfer factor in~\cite[Eq.~(3.1)]{ChenLi2026LowDegree} by $B$, which is absorbed into $n_0(t_1, \varepsilon, M, B)$ while leaving the degree constant $C(t_1, \tau, \varepsilon)$ unchanged). Specifically,~\cite[Eq.~(5.11)--(5.12)]{ChenLi2026LowDegree} give $\E_{H \sim \cU_s P_n}(\Tr H^2)^2 \le C'(1+B)n^2$ uniformly in $s \ge 0$. Under $\Adv_{\le D_n} \le B$, the vanishing-low-mode coupling~\cite[Eq.~(5.22)]{ChenLi2026LowDegree} is unavailable; instead,~\cite[Eq.~(5.23)]{ChenLi2026LowDegree} applies verbatim for every $k \le K = \lfloor b \log n \rfloor$ ($2k \le D_n$) and any coupling of $\sigma_n = \Spec(\cU_{t_1} P_n)$ and $\pi_n = \Spec(Q_n)$:
+\[
+  \E|\Phi_{k,n}(x(0)) - \Phi_{k,n}(y(0))|^2 \le c_b (1 + B) k^2.
+\]
+Choosing $b > 0$ with $b\tau > 2\varepsilon$ ($\varepsilon = 1/100$),~\cite[Lem.~5.2, Lem.~5.3]{ChenLi2026LowDegree} give
+\begin{equation}\label{eq:w2-b}
+  n W_2^2\bigl(\Spec(\cU_{t_1+\tau} P_n), \pi_n\bigr) \le 2 c_b(1+B)\sum_{k=1}^\infty k^2 e^{-k\tau} + o(1) = \frac{2c_b(1+B)e^{-\tau}(1+e^{-\tau})}{(1-e^{-\tau})^3} + o(1).
+\end{equation}
+If $T < 3/2$, set $t_1 = \tau = t_3 = T/3 \in (0, 1/2)$ and apply~\cite[Lem.~6.1, Eq.~(6.1)]{ChenLi2026LowDegree} in both directions (using symmetry of $W_2$ and stationarity $\pi_n K_{t_3}^{\mathrm{spec}} = \pi_n$), yielding~\eqref{eq:sym-kl} with $\cE(B, T) = \frac{e^{-T/3}}{4(1-e^{-T/3})} \cdot \frac{2c_b(1+B)e^{-T/3}(1+e^{-T/3})}{(1-e^{-T/3})^3} < \infty$. If $T \ge 3/2$, fix $t_1 = 1/2$, $\tau = 1/2$, $t_3 = 1/2$, and $t_{\mathrm{rem}} := T - 3/2 \ge 0$ (Lean~4 \texttt{thm14}). Then~\eqref{eq:w2-b} at $t_1 = \tau = 1/2$ uses a universal constant $C_0$, synchronous DBM contraction~\cite[Eq.~(5.6)]{ChenLi2026LowDegree} over time $t_{\mathrm{rem}}$ multiplies $n W_2^2$ by $e^{-t_{\mathrm{rem}}} = e^{3/2}e^{-T}$, and~\cite[Lem.~6.1]{ChenLi2026LowDegree} with $s = t_3 = 1/2$ gives~\eqref{eq:sym-kl} bounded by $C_1(1+B)e^{-T}$.
+
+\textbf{Part (2).} Let $\mu_n = \Spec(\cU_T P_n)$ and $\nu_n = \Spec(Q_n)$. For any measurable $A_n$ with $\mu_n(A_n) = p_n$ and $\nu_n(A_n) = q_n$, data processing of KL divergence gives $p_n \log\frac{p_n}{q_n} + (1-p_n)\log\frac{1-p_n}{1-q_n} \le \Ent(\mu_n \mid \nu_n) \le \cE(B, T) + o(1)$. Since $(1-p_n)\log\frac{1-p_n}{1-q_n} \ge -e^{-1}$, $q_n \to 0$ forces $p_n \to 0$. Reversing $(\mu_n, \nu_n)$ gives $\mu_n \triangleleft\triangleright \nu_n$.
+
+\textbf{Part (3).} For any $\mu, \nu$ with densities $f, g$ relative to a common dominating measure, $1 - \dTV(\mu,\nu) = \int \min(f,g)$ and $1 + \dTV(\mu,\nu) = \int \max(f,g)$, so Cauchy--Schwarz gives $(\int \sqrt{fg})^2 \le 1 - \dTV(\mu,\nu)^2$, while Jensen's inequality gives $\log \int \sqrt{fg} \ge -\frac{1}{2}\Ent(\mu\mid\nu)$~\cite{BretagnolleHuber1979} (Lean~4 \texttt{thm11}). Thus $\dTV \le \sqrt{1 - e^{-\Ent}} < 1$ even where Pinsker $\sqrt{\Ent/2}$ is vacuous ($\Ent \ge 2$, Fig.~\ref{fig:fig3}(a)).
+
+\textbf{Part (4).} Part~(a) follows by orthogonal invariance of $\cU_T P_n$ and $Q_n$ (data processing under $\Spec$ preserves both KL and $\dTV$, as in~\cite[Cor.~1.5]{ChenLi2026LowDegree}); Part~(b) follows from $\cU_T P_{n,\lambda} = P_{n,\lambda'}$ at $T = 2\log(\lambda/\lambda')$.
+\end{proof}
+
+\section{\texorpdfstring{Theorem 4: Universal Dyson $\beta$-Ensemble Extension ($\beta \in \{1,2,4\}$) and Exact Finite-$n$ Fourth-Moment Spectral Residual Law}{Theorem 4: Universal Dyson beta-Ensemble Extension and Fourth-Moment Residual Law}}\label{sec:thm4}
+
+For $\beta \in \{1, 2, 4\}$ ($\F_\beta \in \{\R, \C, \mathbb{H}\}$), let $\cH_n^{(\beta)}$ be the space of $n\times n$ self-adjoint matrices over $\F_\beta$, and let $Q_n^{(\beta)}$ be the standard Dyson Gaussian $\beta$-ensemble with density proportional to $\exp(-\frac{\beta n}{4}\Tr(W^2))$: real diagonal entries $W_{aa} \sim N(0, \frac{2}{\beta n})$ and off-diagonal entries $W_{ab} = \sum_{r=0}^{\beta-1} W_{ab}^{(r)} e_r$ ($a < b$) with independent $W_{ab}^{(r)} \sim N(0, \frac{1}{\beta n})$ (so $\E|W_{ab}|^2 = \frac{1}{n}$ and the limiting empirical law is $\SC_1$ for all $\beta \in \{1, 2, 4\}$). Write $L(A, \Pi) := \|(I_n - \Pi)A\Pi\|_F$, $m_k := k(n-k)/n$, $\Aring := A - \frac{\Tr A}{n}I_n$, and $S_r := \Tr(\Aring^r)$ for $r \ge 2$.
+
+\begin{theorem}[Universal Dyson $\beta$-Ensemble Extension and Finite-$n$ Fourth-Moment Residual Law]\label{thm:beta}
+Let $\beta \in \{1, 2, 4\}$.
+\begin{enumerate}
+  \item[\textbf{(1)}] \textbf{Exact $\beta$-Gaussian entropy smoothing:} For every $s > 0$ and probability laws $\mu, \nu$ on $\{x_1 \le \dots \le x_n\}$ with finite second moments, the $\beta$-OU spectral transition kernel $K_s^{\mathrm{spec},(\beta)}$ satisfies
+  \begin{equation}\label{eq:beta-kl}
+    \Ent\bigl(\mu K_s^{\mathrm{spec},(\beta)} \mid \nu K_s^{\mathrm{spec},(\beta)}\bigr) \le \frac{\beta n e^{-s}}{4(1 - e^{-s})} W_2^2(\mu, \nu).
+  \end{equation}
+
+  \item[\textbf{(2)}] \textbf{Exact $\beta$-planted residual law:} Let $\Spec(X) \stackrel{d}{=} \Spec(Q_n^{(\beta)})$ and $H = r X + \sqrt{s}\, W$ ($r^2 + s = 1$) with independent $W \sim Q_n^{(\beta)}$. For every subset $I \subseteq [n]$ with $|I| = k$,
+  \begin{equation}\label{eq:beta-planted}
+    L\bigl(X, \Pi_I(H)\bigr)^2 \stackrel{d}{=} \frac{s}{\beta n}\,\chi^2_{\beta k(n-k)}.
+  \end{equation}
+
+  \item[\textbf{(3)}] \textbf{Exact finite-$n$ null residual mean:} For any $A \in \cH_n^{(\beta)}$ and Haar-random rank-$k$ projector $\Pi$ over $\F_\beta^n$ ($1 \le k \le n-1$, $n \ge 2$),
+  \begin{equation}\label{eq:beta-null-mean}
+    \E\bigl[L(A, \Pi)^2\bigr] = \frac{\beta k(n-k)}{(n-1)(\beta n + 2)}\,\Tr(\Aring^2),
+  \end{equation}
+  which is strictly increasing in $\beta \in \{1, 2, 4\}$ whenever $\Aring \ne 0$.
+
+  \item[\textbf{(4)}] \textbf{Exact finite-$n$ fourth-moment single-eigenvector variance identity:} For $k = 1$ ($\Pi = u u^*$, $u$ Haar-uniform on the unit sphere of $\F_\beta^n$), the cubic spectral moment $S_3 = \Tr(\Aring^3)$ cancels identically, and
+  \begin{equation}\label{eq:beta-var}
+    \Var\bigl(L(A, u u^*)^2\bigr) = \frac{2\beta}{(\beta n + 4)(\beta n + 6)}\Bigl(S_4 - \frac{S_2^2}{n}\Bigr) + \frac{8\beta}{n(\beta n + 2)^2(\beta n + 6)}\,S_2^2.
+  \end{equation}
+  Consequently, for semicircle-like spectra ($S_2 \sim n$, $S_4 \sim 2n$), $\Var(L(A, uu^*)^2) \sim \frac{2}{\beta n}$, whereas for balanced involutions ($\Aring^2 = c I_n$ with $n/2$ eigenvalues $\pm\sqrt{c}$, so $S_4 = S_2^2/n$), the leading term vanishes identically and the variance collapses by a factor of $O(1/n)$ to $\frac{8\beta n c^2}{(\beta n+2)^2(\beta n+6)} \sim \frac{8c^2}{\beta^2 n^2}$.
+
+  \item[\textbf{(5)}] \textbf{$\beta$-scaled eigenvector separation:} For every $\beta \in \{1, 2, 4\}$ and $T > 0$,~\cite[Thm.~1.4(a)]{ChenLi2026LowDegree} extends to $Q_n^{(\beta)}$ with $\beta$-improved degree threshold $D_n = o(\beta n / \log n)$ for $k=1$ and relabeling-invariant subspace threshold $\min(k, n-k) \ge \frac{C_T}{\beta}\log n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (1).} In the real Frobenius inner product $\langle A, B \rangle_F = \Re\Tr(A^* B)$, $\cH_n^{(\beta)}$ has real dimension $d_\beta = n + \beta\frac{n(n-1)}{2}$ and every orthonormal basis coordinate of $W \sim Q_n^{(\beta)}$ is an independent centered Gaussian of variance $\frac{2}{\beta n}$ (Lean~4 \texttt{thm15}, certificate \texttt{C12}). Thus $\cU_s^{(\beta)}\delta_{\diag(x)}$ and $\cU_s^{(\beta)}\delta_{\diag(y)}$ are isotropic Gaussians on $\R^{d_\beta}$ with means $e^{-s/2}\diag(x)$, $e^{-s/2}\diag(y)$ and common variance $\sigma_s^2 = \frac{2(1-e^{-s})}{\beta n}$, giving $\Ent(\cU_s^{(\beta)}\delta_{\diag(x)} \mid \cU_s^{(\beta)}\delta_{\diag(y)}) = \frac{e^{-s}\|x-y\|_2^2}{2\sigma_s^2} = \frac{\beta n e^{-s}}{4(1-e^{-s})}\|x-y\|_2^2$. Data processing under $\Spec$ and joint convexity over couplings yield~\eqref{eq:beta-kl}.
+
+\textbf{Part (2).} Let $V \in G_n^{(\beta)} \in \{O(n), U(n), \mathrm{Sp}(n)\}$ diagonalize $H$ with independent Haar diagonal stabilizers in $G_1^{(\beta)}$. By $G_n^{(\beta)}$-invariance of $Q_n^{(\beta)}$ as in~\cite[Lem.~7.1]{ChenLi2026LowDegree}, $(V^* X V)_{ji}$ for $(j, i) \in I^c \times I$ are $k(n-k)$ independent off-diagonal entries of $\sqrt{s}\, W'$ ($W' \sim Q_n^{(\beta)}$), each being the sum of squares of $\beta$ independent $N(0, \frac{s}{\beta n})$ real components, proving~\eqref{eq:beta-planted}.
+
+\textbf{Parts (3)--(4).} By $G_n^{(\beta)}$-invariance of $\Pi$, assume $\Aring = \diag(a_1,\dots,a_n)$ with $\sum_{i=1}^n a_i = 0$ and $S_r = \sum_{i=1}^n a_i^r$ ($r \in \{2,3,4\}$). For a Haar unit vector $u \in \F_\beta^n \cong \R^{\beta n}$, the weights $p_i := |u_i|^2$ follow $\mathrm{Dirichlet}(\frac{\beta}{2},\dots,\frac{\beta}{2})$ with exact joint moments
+\[
+  \E\Bigl[\prod_{i=1}^n p_i^{m_i}\Bigr] = \frac{\Gamma(\beta n/2)}{\Gamma(\beta n/2 + \sum m_i)}\prod_{i=1}^n \frac{\Gamma(\beta/2 + m_i)}{\Gamma(\beta/2)}.
+\]
+Writing $L(A, uu^*)^2 = X_1 - X_2$ for $X_1 := \sum_i a_i^2 p_i$ and $X_2 := (\sum_i a_i p_i)^2$, its mean equals $\beta S_2/(\beta n + 2)$. For rank $k$, decomposing $\Pi = \sum_{j=1}^k u_j u_j^*$ and conditioning on $u_j$ yields $\E|u_j^* \Aring u_\ell|^2 = \frac{1}{n-1}\E[L(A, u_j u_j^*)^2]$, so $\E[L(A, \Pi)^2] = \bigl(k - \frac{k(k-1)}{n-1}\bigr)\frac{\beta S_2}{\beta n + 2}$, proving~\eqref{eq:beta-null-mean}.
+
+For $\Var(L(A, uu^*)^2) = \E[X_1^2] - 2\E[X_1 X_2] + \E[X_2^2] - \E[L^2]^2$, every symmetric monomial sum of degree $\le 4$ over $\sum_{i=1}^n a_i = 0$ depends only on $(S_2, S_4)$: $\sum a_i^4 = S_4$, $\sum_{i\ne j} a_i^3 a_j = -S_4$, $\sum_{i\ne j} a_i^2 a_j^2 = S_2^2 - S_4$, $\sum_{i,j,k\,\mathrm{dist.}} a_i^2 a_j a_k = 2S_4 - S_2^2$, and $\sum_{i,j,k,\ell\,\mathrm{dist.}} a_i a_j a_k a_\ell = 3S_2^2 - 6S_4$ (note the complete absence of $S_3$!). Evaluating the Dirichlet($\beta/2$) fourth-moment polynomial (verified identically in Lean~4 \texttt{thm18} and certificate \texttt{C14}) yields~\eqref{eq:beta-var}. By Cauchy--Schwarz, $S_4 - S_2^2/n \ge 0$ with equality iff all $a_i^2$ are equal (Lean~4 \texttt{thm19}), giving the $O(1/n)$ variance collapse on balanced involutions (Fig.~\ref{fig:fig3}(b)).
+
+\textbf{Part (5).} Under the Frobenius metric on $G_n^{(\beta)} \in \{\mathrm{SO}(n), \mathrm{SU}(n), \mathrm{Sp}(n)\}$, the Ricci curvature satisfies $\mathrm{Ric}(G_n^{(\beta)}) \ge \frac{\beta(n-2)}{4}$~\cite{Meckes2019}. Since $O \mapsto L(A, O E_k O^*)$ is $12$-Lipschitz for $\|A\|_{\op} \le 3$ uniformly in $\beta$, Bakry--\'Emery concentration gives $\Prob(|L(A, \Pi) - \E L(A,\Pi)| \ge x) \le 2e^{-c\beta n x^2}$. Replacing $n m_k$ by $\beta n m_k$ in the union bound~\cite[Eq.~(7.2)]{ChenLi2026LowDegree} (with $m_k \ge k/2$ for $k \le n/2$, Lean~4 \texttt{thm20}) yields both $\beta$-scaled thresholds.
+\end{proof}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_kl_contiguity_beta_collapse.png}
+  \caption{Theorems~3 and~4. (a)~Bretagnolle--Huber bound $\sqrt{1-e^{-\cE(B,T)}} < 1$ vs.\ Pinsker $\sqrt{\cE(B,T)/2}$ across noise $T$. (b)~Exact finite-$n$ fourth-moment variance $\Var(L(A, uu^*)^2)$ showing $O(1/n)$ collapse on balanced involutions vs.\ semicircle spectra for $\beta \in \{1, 2, 4\}$.}
+  \label{fig:fig3}
+\end{figure}
+
+\section{Formalization and Verification Scope}\label{sec:verification}
+
+To maximize rigor and transparency, we separate our machine-checked formal artifacts from our analytic random-matrix and DBM proofs:
+\begin{itemize}
+  \item \textbf{Lean~4.36.0 Constructive Core (\texttt{lean/\allowbreak LowDegree\allowbreak Spectral\allowbreak Tests.lean}):} Contains 20 theorems (\texttt{thm01}--\texttt{thm20}) compiled with \texttt{lean -DwarningAsError=true} (exit code 0, zero warnings, zero external imports, zero \texttt{sorry}, zero \texttt{grind}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice} confirmed via \texttt{\#print axioms} on all 20 theorems). These formalize the exact algebraic, polynomial, finite-sum, Pell, generating-function, operator-sandwiching, Cauchy--Schwarz, and cleared-denominator Dirichlet($\beta/2$) identities underlying Theorems~1--4.
+  \item \textbf{AST-Audited Zero-Float Rational Verifier (\texttt{verification/\allowbreak verify\_\allowbreak low\_\allowbreak degree\_\allowbreak spectral.py}):} Pure Python standard library (\texttt{int}, \texttt{Fraction}) with zero floating-point literals or math imports (\texttt{float\_violations=0}), emitting 16 canonical SHA-256 certificates (\texttt{C01}--\texttt{C16}) and deterministic \texttt{MANIFEST SHA-256}.
+  \item \textbf{Adversarial Test Suite (\texttt{tests/\allowbreak test\_\allowbreak adversarial.py}):} 66 passing \texttt{pytest} checks covering positive certificate reproducibility, AST tamper rejection, boundary sharpness, and negative controls.
+  \item \textbf{Analytic Scope:} All asymptotic random-matrix, free-probabilistic, Dyson Brownian motion homogenization, and compact-group concentration steps in Theorems~1--4 are proved in full mathematical detail in Sections~\ref{sec:thm1}--\ref{sec:thm4}, cleanly complementing the machine-checked finite/algebraic/rational core.
+\end{itemize}
+
+\noindent\textbf{Verification Manifest (\texttt{MANIFEST SHA-256}):}\\[2pt]
+\centerline{\texttt{64841ef157e4e4c7b28ec3bf14241f251732c7ecc192530dec26c223434f6984}}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

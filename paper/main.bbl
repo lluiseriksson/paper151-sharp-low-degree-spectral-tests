@@ -1,0 +1,56 @@
+\begin{thebibliography}{1}
+
+\bibitem{ChenLi2026LowDegree}
+Xuan Chen and Shuangping Li.
+\newblock Low-degree hardness rules out eigenvalue tests but not eigenvector
+  tests.
+\newblock arXiv:2611.34728v1, 2026.
+
+\bibitem{KWB2022}
+Dmitriy Kunisky, Alexander~S. Wein, and Afonso~S. Bandeira.
+\newblock Notes on computational hardness of hypothesis testing: Predictions
+  using the low-degree likelihood ratio.
+\newblock In {\em Mathematical Analysis, its Applications and Computation},
+  pages 1--50. Springer International Publishing, 2022.
+\newblock arXiv:1907.11636.
+
+\bibitem{HKKMT2026}
+Jun-Ting Hsieh, Daniel~M. Kane, Pravesh~K. Kothari, Jerry Li, Sidhanth Mohanty,
+  and Stefan Tiegel.
+\newblock Rigorous implications of the low-degree heuristic.
+\newblock In {\em Proceedings of the 58th Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 1763--1770, 2026.
+\newblock arXiv:2601.05850.
+
+\bibitem{Mao2026}
+Songtao Mao.
+\newblock The polynomial-time low-degree conjecture is false.
+\newblock arXiv:2607.20318v2, 2026.
+
+\bibitem{EYY2012}
+L{\'a}szl{\'o} Erd{\H{o}}s, Horng-Tzer Yau, and Jun Yin.
+\newblock Rigidity of eigenvalues of generalized {W}igner matrices.
+\newblock {\em Advances in Mathematics}, 229(3):1435--1515, 2012.
+
+\bibitem{Biane1998Processes}
+Philippe Biane.
+\newblock Processes with free increments.
+\newblock {\em Mathematische Zeitschrift}, 227:143--174, 1998.
+
+\bibitem{Biane1997FreeConvolution}
+Philippe Biane.
+\newblock On the free convolution with a semi-circular distribution.
+\newblock {\em Indiana University Mathematics Journal}, 46(3):705--718, 1997.
+
+\bibitem{BretagnolleHuber1979}
+Jean Bretagnolle and Catherine Huber.
+\newblock Estimation des densit{\'e}s: risque minimax.
+\newblock {\em Zeitschrift f{\"u}r Wahrscheinlichkeitstheorie und verwandte
+  Gebiete}, 47:119--137, 1979.
+
+\bibitem{Meckes2019}
+Elizabeth~S. Meckes.
+\newblock {\em The Random Matrix Theory of the Classical Compact Groups}.
+\newblock Cambridge University Press, 2019.
+
+\end{thebibliography}
